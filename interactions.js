@@ -103,6 +103,9 @@
     bar.firstChild.style.transform = `scaleX(${p})`;
     if (ring) ring.style.strokeDashoffset = C * (1 - p);
     document.body.classList.toggle("past-hero", scrollY > innerHeight * 0.6);
+    // nav sits on the red contact panel: switch it to solid black instead of colour-inverting
+    const contact = document.getElementById("contact");
+    if (contact) { const r = contact.getBoundingClientRect(); document.body.classList.toggle("nav-on-accent", r.top < 70 && r.bottom > 70); }
   };
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   addEventListener("resize", onScroll);

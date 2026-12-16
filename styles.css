@@ -881,3 +881,32 @@ html.theme-anim body,html.theme-anim section,html.theme-anim .marquee,html.theme
   .wip__list{grid-template-columns:1fr}
   .pipeline li+li{margin-left:22px}
 }
+
+/* =====================================================================
+   v25 — polish pass
+   ===================================================================== */
+/* nav over the red contact panel: solid black, no colour inversion */
+body.nav-on-accent .nav{mix-blend-mode:normal;color:#0b0b0b}
+body.nav-on-accent .nav .nav__cta{background:#0b0b0b;color:#fff}
+body.nav-on-accent .nav__burger i{background:#0b0b0b}
+.nav,.nav .nav__cta{transition:color var(--mid),background var(--mid)}
+
+/* AI pipeline as a clean step track */
+.pipeline ol{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;align-items:stretch}
+.pipeline li,.pipeline li+li{margin:0;padding:12px 10px 4px 0;border:0;border-top:2px solid var(--line);border-radius:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px;font-size:14px;line-height:1.2}
+.pipeline li+li::before{content:none}
+.pipeline li:nth-last-child(2){border-top-color:var(--accent)}
+.pipeline li:hover{border-top-color:var(--accent)}
+.pipeline li span{font-size:10.5px}
+.cs__kicker--gallery{margin-top:28px}
+
+@media (max-width:1024px){
+  .pipeline ol{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px}
+}
+@media (max-width:760px){
+  .pipeline{padding:18px 16px 16px}
+  .pipeline ol{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+  /* the ☰ menu covers quick navigation on phones; keep one small floating button */
+  .qnav{display:none}
+  .fab-top{width:44px;height:44px;right:14px;bottom:14px;font-size:17px}
+}

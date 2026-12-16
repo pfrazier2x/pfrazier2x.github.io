@@ -22,7 +22,7 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
    ============================================================ */
 const CASES = [
   {
-    id: "revel", title: "REVEL", category: "Streetwear Brand", year: "Sept 2023 — Now",
+    id: "revel", title: "REVEL", category: "Streetwear Brand", year: "Sept 2023 – Now",
     role: "Founder, CEO & Creative Director",
     tools: ["Procreate", "Adobe Photoshop", "Figma", "Adobe Creative Cloud", "E-commerce (revel-us.com)"],
     focus: ["Brand Identity", "Creative Direction", "Apparel Design", "Product Development", "E-Commerce", "Entrepreneurship"],
@@ -60,7 +60,7 @@ const CASES = [
     ],
   },
   {
-    id: "nybble", title: "Nybble Group", category: "UX/UI Design · Internship", year: "May — Jul 2025",
+    id: "nybble", title: "Nybble Group", category: "UX/UI Design · Internship", year: "May – Jul 2025",
     role: "UX Designer Intern · Miami, FL",
     tools: ["Figma"],
     focus: ["Product Design", "User Experience", "Interface Design", "Design Collaboration", "Accessibility"],
@@ -95,7 +95,7 @@ const CASES = [
     ],
   },
   {
-    id: "vdart", title: "VDart", category: "UX Design · Internship", year: "May — Jul 2024",
+    id: "vdart", title: "VDart", category: "UX Design · Internship", year: "May – Jul 2024",
     role: "UX Designer Intern · Atlanta, GA",
     tools: ["Figma", "Framer", "Adobe Creative Cloud"],
     focus: ["User-Centered Design", "Product Research", "Wireframing", "Prototyping", "Interface Design"],
@@ -213,13 +213,13 @@ const PROJECTS = [
     shots: ["photo-1", "photo-2", "photo-3", "photo-4", "photo-5", "photo-6", "photo-7", "photo-8", "photo-9"].map((f, i) => ({ f, a: `PresFlicks portrait photograph ${i + 1}` })),
   },
   {
-    id: "husa", title: "HUSA", tag: "Design", role: "PR Visual Designer & Photographer", year: "Aug 2025 — Now",
+    id: "husa", title: "HUSA", tag: "Design", role: "PR Visual Designer & Photographer", year: "Aug 2025 – Now",
     text: "As Public Relations Visual Designer & Photographer for the 65th Howard University Student Association, I've designed 30+ social media graphics, flyers, and campaign materials and produced visual content for HUSA programs and events. I keep the brand consistent while bringing creative direction to initiatives that amplify student voices and promote HUSA's mission of advocacy, leadership, and service.",
     shots: ["husa-1", "husa-2", "husa-3", "husa-4", "husa-5", "husa-6"].map((f, i) => ({ f, a: `HUSA social media graphic ${i + 1}`, r: "1/1", size: "third" })),
   },
   {
     id: "barber", title: "Off The Hook", tag: "Design", role: "Logo Redesign · Atlanta, GA", year: "2022",
-    text: "For a barbershop's 25th anniversary in Atlanta, I redesigned the logo — meaningful work given the city's barbershop culture. I started in Photoshop and finished in Procreate, keeping it simple and bold with a gold \"25\" as the focal point. The circular layout and sharp type gave the brand a timeless refresh that carried onto anniversary T-shirts.",
+    text: "For a barbershop's 25th anniversary in Atlanta, I redesigned the logo — meaningful work given the city's barbershop culture. I started in Photoshop and finished in Procreate, keeping it simple and bold with a gold “25” as the focal point. The circular layout and sharp type gave the brand a timeless refresh that carried onto anniversary T-shirts.",
     shots: [{ f: "barber-1", a: "Off The Hook Barbershop 25th anniversary logo", r: "1/1", fit: "contain" }, { f: "barber-2", a: "Anniversary logo on a black T-shirt", r: "1/1", fit: "contain", dark: true }],
   },
   {
@@ -239,7 +239,7 @@ const PROJECTS = [
   },
   {
     id: "fullcup", title: "Fullcup", tag: "Branding", role: "Merch Brand · Founder", year: "2020",
-    text: "In 2020 I started Fullcup, a merchandising brand, and designed its identity myself — sketching in Procreate and finishing in Illustrator. Vibrant color pulls the eye, \"Full\" drips like an overfilled cup, and \"cup\" runs vertically along the side to add direction. The system includes a logomark and two logotypes.",
+    text: "In 2020 I started Fullcup, a merchandising brand, and designed its identity myself — sketching in Procreate and finishing in Illustrator. Vibrant color pulls the eye, “Full” drips like an overfilled cup, and “cup” runs vertically along the side to add direction. The system includes a logomark and two logotypes.",
     shots: [{ f: "fullcup-1", a: "Fullcup logomark", r: "1/1", fit: "contain", size: "third" }, { f: "fullcup-3", a: "Fullcup logotype", r: "434/184", fit: "contain" }, { f: "fullcup-2", a: "Fullcup horizontal logotype", r: "755/172", fit: "contain", size: "wide" }],
   },
   {
@@ -300,8 +300,9 @@ function caseHTML(c, n) {
   if (c.pipeline) solution += `<figure class="pipeline"><figcaption>${c.pipeline.title}</figcaption><ol>${c.pipeline.steps.map((t, k) => `<li><span>${pad(k + 1)}</span>${t}</li>`).join("")}</ol><p>${c.pipeline.note}</p></figure>`;
   if (c.apps) solution += `<ul class="apps">${c.apps.map(([t, st, d, repo]) => `<li><a class="app tilt" href="https://github.com/pfrazier2x/${repo}" target="_blank" rel="noopener" data-hover><span class="app__stack">${st}</span><h4>${t}</h4><p>${d}</p><span class="app__go" aria-hidden="true">↗</span></a></li>`).join("")}</ul>`;
   if (c.clients) solution += `<ul class="clients">${c.clients.map((id) => { const p = byId[id]; const sh = p.shots[0]; return `<li><a class="client tilt" href="#${id}" data-hover><div class="client__img${sh.dark ? " is-dark" : ""}"><img src="${A(sh.f)}" alt="" loading="lazy" decoding="async"></div><span>${p.title}</span><small>${p.role}</small></a></li>`; }).join("")}</ul>`;
-  if (c.shots) solution += `<div class="gallery" data-gallery="${c.id}">${c.shots.map(shotHTML).join("")}</div>`;
-  if (solution) rows.push([c.id === "revel" ? c.solutionTitle : "The Solution", `${c.id !== "revel" && c.solutionTitle ? `<p class="cs__kicker">${c.solutionTitle}</p>` : ""}${solution}`, true]);
+  const kickerAboveGallery = c.shots && (c.apps || c.pipeline);
+  if (c.shots) solution += `${kickerAboveGallery && c.solutionTitle ? `<p class="cs__kicker cs__kicker--gallery">${c.solutionTitle}</p>` : ""}<div class="gallery" data-gallery="${c.id}">${c.shots.map(shotHTML).join("")}</div>`;
+  if (solution) rows.push([c.id === "revel" ? c.solutionTitle : "The Solution", `${c.id !== "revel" && c.solutionTitle && !kickerAboveGallery ? `<p class="cs__kicker">${c.solutionTitle}</p>` : ""}${solution}`, true]);
   if (c.impact) rows.push(["The Impact", `<ul class="impact">${c.impact.map((t) => `<li>${t}</li>`).join("")}</ul>`]);
 
   let k = 0;
@@ -419,9 +420,9 @@ const NICE = {
   Flixster: ["Flixster", "Android movie-browsing app using The Movie Database API."],
   Wishlist: ["Wishlist", "Android wishlist app built in Kotlin."],
   Wordle: ["Wordle", "Word-guessing game for Android, built in Kotlin."],
-  "senior-project-practice": ["Senior Project Practice", "Practice repository for my senior project."],
-  LSP_Repo_PresF: ["LSP Repo", "Coursework repository for LSP, Spring 2025."],
-  "skills-introduction-to-github": ["Intro to GitHub", "GitHub Skills exercise: Introduction to GitHub."],
+  "senior-project-practice": ["Senior Project Practice", "Branch, commit, pull-request and review workflow practice for Senior Project I."],
+  LSP_Repo_PresF: ["LSP Coursework", "Coursework repository for LSP, Spring 2025."],
+  "skills-introduction-to-github": ["Intro to GitHub", "GitHub Skills exercise covering the core Git and GitHub workflow."],
   "ai110-module3show-musicrecommendersimulation-starter": ["VibeFinder 1.0", "AI110: content-based music recommender in Python."],
   "ai110-module2show-pawpal-starter": ["PawPal+", "AI110: pet-care manager built with Python and Streamlit."],
   "ai110-module1show-gameglitchinvestigator-starter": ["Game Glitch Investigator", "AI110: debugged an AI-generated Streamlit game with tests."],
@@ -449,7 +450,7 @@ function renderRepos(list) {
     return `<a class="repo tilt${r.name === GH_FEATURED ? " repo--feat" : ""}" href="${r.html_url}" target="_blank" rel="noopener" data-hover>
       <div class="repo__top"><span>${r.name === GH_FEATURED ? "Featured" : r.fork ? "Course project" : "Repository"}</span>${ico("github", "var(--ink)")}</div>
       <h3>${esc(title)}</h3>
-      <p>${esc(r.description || desc || `${r.language || "Code"} repository.`)}</p>
+      <p>${esc(desc || r.description || `${r.language || "Code"} repository.`)}</p>
       <div class="repo__meta">${r.language ? `<span class="lang" style="--lc:${lc}"><i></i>${r.language}</span>` : ""}<span>Updated ${fmtDate(r.updated_at)}</span>${r.stargazers_count ? `<span>★ ${r.stargazers_count}</span>` : ""}<span class="repo__arrow" aria-hidden="true">↗</span></div>
     </a>`;
   }).join("");
